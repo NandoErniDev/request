@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>REQUEST — API workspace</title>
+    <meta
+      name="description"
+      content="A local-first HTTP client in the browser: compose requests, inspect responses, organise collections and chain calls with environment variables. No account, nothing stored on a server."
+    />
+    <meta name="application-name" content="REQUEST" />
+    <meta name="theme-color" content="#0a0c0e" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f4f6f8" media="(prefers-color-scheme: light)" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('request-theme');
+          var theme =
+            stored === 'light' || stored === 'dark'
+              ? stored
+              : window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light';
+          document.documentElement.dataset.theme = theme;
+        } catch (error) {
+          document.documentElement.dataset.theme = 'dark';
+        }
+      })();
+    </script>
+    <meta property="og:title" content="REQUEST — API workspace" />
+    <meta
+      property="og:description"
+      content="Compose HTTP requests, inspect responses, save collections and chain calls with environment variables — entirely in your browser."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://request.naerdev.ch" />
+    <meta property="og:site_name" content="REQUEST" />
+    <meta name="twitter:card" content="summary" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
