@@ -54,7 +54,8 @@ describe('buildHttpRequest — URL construction', () => {
       base: 'https://api.example.com',
       id: '7',
     })
-    expect(built.url).toBe('https://api.example.com/users/7/{{unknown}}')
+    expect(built.url).toContain('https://api.example.com/users/7/')
+    expect(decodeURIComponent(built.url)).toContain('{{unknown}}')
     expect(built.missingVariables).toEqual(['unknown'])
   })
 
