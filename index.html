@@ -28,6 +28,15 @@
         }
       })();
     </script>
+    <!-- The drawer triggers are mobile-only: the base .icon-btn rule would otherwise show them on desktop. -->
+    <style>
+      @media (min-width: 861px) {
+        .topbar .menu-btn,
+        .sidebar .sidebar-close {
+          display: none;
+        }
+      }
+    </style>
     <meta property="og:title" content="REQUEST — API workspace" />
     <meta
       property="og:description"
